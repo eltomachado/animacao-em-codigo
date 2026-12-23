@@ -1,0 +1,23 @@
+ANIMACAO EM CODIGO
+
+Este pacote nao inclui o motor nem a voz. O instalador baixa cada um da fonte
+oficial, na versao que foi testada.
+
+MOTOR DE ANIMACAO
+  animation-engine, criado por NoCodeHack. Licenca Apache 2.0.
+  https://github.com/nocodehack/animation-engine
+  Segundo o autor, os videos feitos com o motor sao de quem fez.
+
+VOZ
+  Piper, licenca GPL-3.0-or-later. https://pypi.org/project/piper-tts/
+  Voz "faber" em portugues, gravacoes em dominio publico (CC0).
+  https://huggingface.co/rhasspy/piper-voices
+
+INSTALADOR DE PYTHON
+  uv, da Astral. Licencas MIT e Apache 2.0. https://github.com/astral-sh/uv
+
+O QUE E DESTE PACOTE
+  ferramentas/gerar-voz.py: GPL-3.0-or-later, porque usa o Piper.
+  Todo o resto: MIT, Elton Machado, 2026. Use, mude e distribua.
+
+A permissao vale para o codigo. Crie o seu boneco e a sua historia.

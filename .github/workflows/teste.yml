@@ -1,0 +1,48 @@
+name: Teste de instalação
+on:
+  push:
+    paths-ignore: ['**.md', 'imagens/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # a máquina de teste não tem placa de vídeo; isto desenha pelo processador
+      - uses: ssciwr/setup-mesa-dist-win@2dfeaebfa514f74c2b8cd8d27108c31486d33e72 # v3.0.0
+      - name: Instala com o PowerShell 5, o que já vem no Windows
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\instalar-windows.ps1
+      - name: Faz e confere o vídeo de teste
+        shell: powershell
+        run: |
+          $b = "$env:USERPROFILE\animacao-em-codigo"
+          $py = "$b\motor\.venv\Scripts\python.exe"
+          if (-not (Test-Path "$env:USERPROFILE\.claude\skills\animacao-em-codigo\SKILL.md")) { exit 1 }
+          Set-Location "$b\motor"
+          & $py -m engine render "$b\modelo" --quality draft
+          if ($LASTEXITCODE) { exit 1 }
+          & $py "$b\ferramentas\conferir.py" "$b\modelo\out\draft.mp4"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: windows, path: '~/animacao-em-codigo/modelo/out/', if-no-files-found: ignore }
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash instalar-mac.sh
+      - name: Faz e confere o vídeo de teste
+        run: |
+          b="$HOME/animacao-em-codigo"; py="$b/motor/.venv/bin/python"
+          test -f "$HOME/.claude/skills/animacao-em-codigo/SKILL.md"
+          cd "$b/motor"
+          "$py" -m engine render "$b/modelo" --quality draft
+          "$py" "$b/ferramentas/conferir.py" "$b/modelo/out/draft.mp4"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: mac, path: '~/animacao-em-codigo/modelo/out/', if-no-files-found: ignore }
