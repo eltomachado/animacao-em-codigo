@@ -21,7 +21,9 @@ Com --prende, você fixa uma palavra num segundo exato:
 As pausas antes dela são ajustadas até ela cair ali. É assim que a narração
 casa com uma animação que já tem os tempos fechados, sem mexer na animação.
 
-Escreve PASTA/voice.wav e PASTA/words.json
+Se a palavra se repete no texto, vale a primeira.
+
+Escreve PASTA/voice.mp3, PASTA/voice.wav e PASTA/words.json
 """
 
 import argparse

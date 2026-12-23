@@ -4,7 +4,7 @@
 
 Procura quadro vazio (câmera dentro de parede, tela preta) e quadro solto
 (um quadro do plano errado bem na hora do corte). Mede o volume. Salva
-`folha.jpg` ao lado do vídeo, com duas fotos por segundo.
+`<nome do vídeo>-folha.jpg` ao lado dele, com duas fotos por segundo.
 """
 import subprocess
 import sys
@@ -39,7 +39,7 @@ def main():
     g = q[:, :60].mean(3)
     vazios = np.where((g.mean((1, 2)) < 28) | (g.std((1, 2)) < 9))[0]
     som = np.frombuffer(le("-i", str(v), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"), "<f4")
-    folha = v.with_name("folha.jpg")
+    folha = v.with_name(v.stem + "-folha.jpg")
     linhas = -(-len(q) // (15 * 12))
     le("-y", "-i", str(v), "-vf", f"fps=2,scale=150:-1,tile=12x{linhas}:padding=3",
        "-frames:v", "1", str(folha))

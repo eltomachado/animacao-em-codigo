@@ -17,7 +17,7 @@ function Confere($oque) { if ($LASTEXITCODE -ne 0) { throw $oque } }
 
 try {
     if (-not (Test-Path (Join-Path $aqui 'skill\SKILL.md'))) { throw 'descompacte o zip inteiro antes de instalar (botao direito, Extrair tudo)' }
-    foreach ($d in 'bin', 'voz', 'historias', 'ferramentas', 'modelo') { New-Item -ItemType Directory -Force (Join-Path $base $d) | Out-Null }
+    foreach ($d in 'bin', 'voz', 'historias', 'ferramentas', 'modelo', 'modelo-casa') { New-Item -ItemType Directory -Force (Join-Path $base $d) | Out-Null }
     $env:UV_UNMANAGED_INSTALL = Join-Path $base 'bin'
     $env:UV_CACHE_DIR = Join-Path $base '.cache'
     $env:UV_PYTHON_INSTALL_DIR = Join-Path $base 'bin\python'
@@ -65,6 +65,7 @@ try {
     Copy-Item (Join-Path $aqui 'skill\SKILL.md') $skill -Force
     Copy-Item (Join-Path $aqui 'ferramentas\*') (Join-Path $base 'ferramentas') -Force
     Copy-Item (Join-Path $aqui 'modelo\*') (Join-Path $base 'modelo') -Force
+    Copy-Item (Join-Path $aqui 'modelo-casa\*') (Join-Path $base 'modelo-casa') -Force
     Copy-Item (Join-Path $aqui 'LICENCAS.txt') $base -Force
 
     Passo 6 'Testando'
@@ -78,7 +79,7 @@ try {
     & $py -m engine doctor; Confere 'o teste da maquina nao passou, veja a linha FAIL acima'
     & $py -m engine still (Join-Path $base 'modelo') --at 2 | Out-Null; Confere 'o desenho de teste nao saiu'
     Write-Host "OK    desenho: $base\modelo\out\grid.jpg"
-    Write-Host "`nPRONTO. Feche e abra o Claude Code e escreva:`n`n    faz o video de teste da animacao em codigo`n"
+    Write-Host "`nPRONTO.`nSe foi o Claude que instalou: continue na mesma conversa.`nSe voce instalou na mao: feche e abra o Claude Code e conte a sua historia.`n"
 } catch {
     Write-Host "`nPAROU: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host 'Copie esta tela inteira e cole no Claude Code. Ele te ajuda a resolver.'

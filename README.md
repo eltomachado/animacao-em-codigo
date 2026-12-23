@@ -7,7 +7,7 @@
     <td align="center"><img src="imagens/ponte.gif" width="160" alt="Boneco corre enquanto a ponte desaba atrás dele e pula"><br><sub><b>A ponte que caiu</b></sub></td>
     <td align="center"><img src="imagens/duas-pontes.gif" width="160" alt="Uma ponte nova cai do céu ao lado da antiga, cheia de carros"><br><sub><b>As duas pontes</b></sub></td>
     <td align="center"><img src="imagens/lenha.gif" width="160" alt="Boneco corta lenha com um machado e amarra tudo nas costas"><br><sub><b>Um dia de lenha</b></sub></td>
-    <td align="center"><img src="imagens/exemplo.gif" width="160" alt="Laranjas caem na cabeça do boneco"><br><sub><b>A laranja</b></sub></td>
+    <td align="center"><img src="imagens/mosquitos.gif" width="160" alt="Dez mosquitos cercam um homem de touca verde deitado na cama"><br><sub><b>Dez mosquitos</b></sub></td>
   </tr>
 </table>
 
@@ -35,7 +35,7 @@ Conte a sua história:
 Faz um vídeo animado com essa história: um homem fechou a janela para não entrar mosquito, e dormiu com dez do lado de dentro.
 ```
 
-Ele mostra o texto, você aprova, e ele faz o vídeo.
+Ele mostra o texto, você aprova, e ele faz o vídeo. O dos mosquitos, ali em cima, saiu dessa frase.
 
 ## O que precisa
 
@@ -61,7 +61,8 @@ Se preferir instalar sem o Claude, baixe o zip no botão verde **Code** e siga o
 | `instalar-windows.ps1`, `instalar-mac.sh` | Os instaladores |
 | `ferramentas/gerar-voz.py` | Narração em português, com o segundo de cada palavra |
 | `ferramentas/conferir.py` | Acha tela vazia e quadro errado no vídeo |
-| `modelo/` | Uma cena pronta de 11 segundos |
+| `ferramentas/misturar-som.py` | Põe um som seu no vídeo |
+| `modelo/`, `modelo-casa/` | Duas cenas prontas, uma na rua e uma dentro de casa |
 
 Tudo é instalado em `animacao-em-codigo`, na sua pasta de usuário. Para desinstalar, salve os seus vídeos e apague essa pasta e a `.claude/skills/animacao-em-codigo`.
 

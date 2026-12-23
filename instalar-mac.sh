@@ -46,10 +46,11 @@ fi
 baixa "$VOZ/pt_BR-faber-medium.onnx.json" "$BASE/voz/pt_BR-faber-medium.onnx.json"
 
 passo 5 "Ligando no Claude Code"
-mkdir -p "$SKILL" "$BASE/ferramentas" "$BASE/modelo"
+mkdir -p "$SKILL" "$BASE/ferramentas" "$BASE/modelo" "$BASE/modelo-casa"
 cp "$AQUI/skill/SKILL.md" "$SKILL/SKILL.md"
 cp "$AQUI"/ferramentas/* "$BASE/ferramentas/"
 cp "$AQUI"/modelo/* "$BASE/modelo/"
+cp "$AQUI"/modelo-casa/* "$BASE/modelo-casa/"
 cp "$AQUI/LICENCAS.txt" "$BASE/"
 
 passo 6 "Testando"
@@ -60,4 +61,4 @@ cd "$BASE/motor"
 "$PY" -m engine doctor || falha "o teste da maquina nao passou, veja a linha FAIL acima"
 "$PY" -m engine still "$BASE/modelo" --at 2 >/dev/null
 echo "OK    desenho: $BASE/modelo/out/grid.jpg"
-printf '\nPRONTO. Feche e abra o Claude Code e escreva:\n\n    faz o video de teste da animacao em codigo\n\n'
+printf '\nPRONTO.\nSe foi o Claude que instalou: continue na mesma conversa.\nSe voce instalou na mao: feche e abra o Claude Code e conte a sua historia.\n\n'
