@@ -33,7 +33,9 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: windows, path: '~/animacao-em-codigo/modelo/out/', if-no-files-found: ignore }
+  # fila de Mac do GitHub é longa: este roda só quando pedido na aba Actions
   mac:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 25
     steps:
@@ -46,7 +48,7 @@ jobs:
           cd "$b/motor"
           "$py" -m engine still "$b/modelo-casa" --at 4 14.8 30
           cp "$b/modelo-casa/out/grid.jpg" "$b/modelo/out/"
-          "$py" -m engine render "$b/modelo" --quality draft
+          "$py" -m engine render "$b/modelo" --shot parada --quality draft
           "$py" "$b/ferramentas/conferir.py" "$b/modelo/out/draft.mp4"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
