@@ -5,7 +5,10 @@ Não peça para ela abrir terminal nem digitar comando. Fale curto, em portuguê
 
 ## Instalar
 
-1. Se você só tem o link, baixe o repositório para uma pasta temporária:
+1. Se a pessoa mandou o arquivo `Animacao-em-Codigo.zip`, descompacte numa pasta
+   temporária e rode o instalador de dentro da pasta descompactada. Não precisa
+   baixar nada do GitHub. Depois do `PRONTO`, essa pasta pode ser apagada.
+   Se você só tem o link, baixe o repositório para uma pasta temporária:
    `git clone --depth 1 https://github.com/eltomachado/animacao-em-codigo`.
    Sem Git, baixe e descompacte
    `https://github.com/eltomachado/animacao-em-codigo/archive/refs/heads/main.zip`.
